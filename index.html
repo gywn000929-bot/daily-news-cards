@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 뉴스 카드</title>
+<meta name="claude:search" content="매일 아침 갱신되는 오늘의 핵심 뉴스 브리핑. 코발트색 머리띠에 큰 날짜와 오늘의 한 줄 요약이 있고, 아래에서 뉴스 카드를 한 장씩 옆으로 넘겨 읽는다. 분야별로 거르고 원문 기사로 이동할 수 있으며, 아래에는 제목만 모은 한눈에 보기 목록이 있다. 모닝 브리핑, 카드뉴스, 데일리 뉴스 다이제스트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--band:light-dark(#2340d8,#1a2b8f);--bandink:#fff;
+--bg:light-dark(#dfe5f5,#0f1424);--card:light-dark(#fff,#1a2033);--ink:light-dark(#141a2e,#eef1fa);--mute:light-dark(#566079,#a3acc4);--line:light-dark(#c9d1e6,#2c3450);
+--sun:#ffd23f;--sunbg:light-dark(#fff6d1,#3a3212);
+--c-국내:light-dark(#2340d8,#8ea2ff);--c-경제:light-dark(#0f8a5f,#4fd1a0);--c-생활:light-dark(#c2410c,#ff9a5c);--c-세계:light-dark(#7c3aed,#c4a5ff);--c-스포츠:light-dark(#0e7490,#5fd4ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink);padding:40px 0 0}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
+.day{font-weight:900;font-size:clamp(88px,20vw,168px);line-height:.82;letter-spacing:-.04em;grid-row:span 2}
+.mon{font-weight:800;font-size:clamp(18px,2.6vw,24px);line-height:1.2}
+.mon small{display:block;font-weight:600;font-size:15px;opacity:.8;margin-top:4px}
+h1{margin:0;font-weight:900;font-size:clamp(15px,2vw,17px);opacity:.9}
+.lead{margin:22px 0 0;font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.5;max-width:34em}
+.lead b{background:var(--sun);color:#141a2e;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+.chips .k{font-weight:600;opacity:.7;margin-left:4px}
+.deckbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 12px}
+.count{font-weight:800;font-size:15px}
+.count span{color:var(--mute);font-weight:600}
+.nav{display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-size:20px;font-weight:800}
+.nav button:disabled{opacity:.3;cursor:default}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 24px;margin:0 -20px;scroll-padding:0 20px;scrollbar-width:thin}
+.card{flex:0 0 min(86vw,400px);scroll-snap-align:start;background:var(--card);border-radius:20px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--cc)}
+.card.lead1{flex-basis:min(86vw,520px)}
+.cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--cc)}
+.cat i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.cat em{font-style:normal;color:var(--ink);background:var(--sunbg);border-radius:6px;padding:1px 8px;font-size:13px}
+.card h2{margin:0;font-weight:900;font-size:22px;line-height:1.35;letter-spacing:-.01em}
+.card.lead1 h2{font-size:clamp(24px,3vw,28px)}
+.card p{margin:0}
+.why{background:var(--sunbg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55}
+.why b{font-weight:800;margin-right:6px}
+.src{margin-top:auto;padding-top:4px;font-size:14px;color:var(--mute)}
+.src a{color:var(--ink);font-weight:800;text-decoration-color:var(--cc);text-decoration-thickness:2px;text-underline-offset:4px}
+.list{padding:12px 0 8px}
+.list h3{margin:0 0 8px;font-size:18px;font-weight:900}
+.list ol{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:32px}
+.list li{break-inside:avoid;border-top:1px solid var(--line)}
+.list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}
+.list button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cc);transform:translateY(-2px)}
+.list button:hover span{text-decoration:underline}
+footer{padding:28px 0 48px;font-size:13px;color:var(--mute)}
+.empty{padding:40px 0;color:var(--mute)}
+@media(min-width:900px){.card{flex-basis:380px}.card.lead1{flex-basis:560px}}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="day" id="day"></div>
+    <div class="mon" id="mon"></div>
+    <h1>오늘의 뉴스 카드</h1>
+  </div>
+  <p class="lead" id="lead"></p>
+  <div class="chips" id="chips" role="toolbar" aria-label="분야 고르기"></div>
+</div></header>
+<main class="wrap">
+  <div class="deckbar">
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="nav"><button type="button" id="prev" aria-label="이전 카드">‹</button><button type="button" id="next" aria-label="다음 카드">›</button></div>
+  </div>
+  <div class="deck" id="deck" tabindex="0" aria-label="뉴스 카드, 옆으로 넘겨 보세요"></div>
+  <section class="list"><h3>제목만 한눈에</h3><ol id="list"></ol></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script id="news" type="application/json">
+{
+  "date": "2026-12-13",
+  "updated": "2026-12-13 22:40 KST",
+  "lead": "대법원장 탄핵 후폭풍이 대학가로 번지는 가운데 <b>이 대통령은 G20 참석차 미국으로</b> 떠났습니다. 내일은 강원 산지에 최대 40cm 폭설이 예보됐습니다.",
+  "items": [
+    {"cat":"국내","top":true,"title":"조희대 대법원장 탄핵 후폭풍, 대학가·거리로 확산","sum":"국회의 대법원장 탄핵소추안 가결 이후 전국 대학가에서 시국선언이 이어지고 있고, 영남대 총학생회는 대구에서 첫 거리집회를 열었습니다. 경기 지역 중·고생 명의의 비판 성명도 나왔고, 고려대에서는 찬반 대자보가 훼손되기도 했습니다. 국민의힘은 범국민 서명운동과 국회 의사일정 전면 보이콧에 들어갔습니다.","why":"국회가 멈추면 장관 인사청문 보고서 채택 등 다른 일정도 줄줄이 막힙니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213030752053"},
+    {"cat":"국내","title":"이 대통령, G20 참석차 미국 마이애미로 출국","sum":"이재명 대통령이 13일 서울공항을 통해 미국 마이애미에서 열리는 G20 정상회의 참석길에 올랐습니다. 한미 정상회담이 성사될지가 관심입니다. 트럼프 대통령은 젤렌스키 대신 푸틴을 초청했고, 러시아는 푸틴이 화상으로 참석한다고 밝혔습니다.","why":"관세·안보 현안을 트럼프 대통령과 직접 논의할 기회가 될 수 있습니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213027800001"},
+    {"cat":"국내","title":"한준호 행안장관 후보자 논란 속 임명 가능성에 무게","sum":"학력 누락·경력 부풀리기 논란에 청문회 당일 누군가와 문자를 주고받는 장면까지 포착됐습니다. 청와대는 문자 상대가 청와대 관계자가 아니라고 밝혔고, 여당은 청문보고서 채택 수순을 밟고 있습니다. 국민의힘은 보고서 채택에 협조하지 않겠다는 입장입니다.","why":"야당 보이콧 속에 대통령이 임명을 강행할지가 다음 쟁점입니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261212044951001"},
+    {"cat":"경제","title":"이 대통령 \"모든 불법 부동산 투기 형사처벌, 전담기구 설치\"","sum":"이 대통령은 불법 부동산 투기에 대해 세무조사와 징세, 수사와 형사처벌, 전수조사로 엄벌하고 이익을 환수하겠다고 밝혔습니다. 이를 맡을 전담기구도 설치하겠다고 했습니다.","why":"집을 사고팔 계획이 있다면 세무조사·자금출처 점검이 강화될 수 있습니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213016651001"},
+    {"cat":"경제","title":"달러 강세에도 원화는 강세, 반도체 수출이 버팀목","sum":"전 세계적으로 달러가 강한데도 원화 가치가 오르는 이례적인 흐름이 이어지고 있습니다. 반도체 수출 호조가 원인으로 꼽힙니다. 이번 주 뉴욕증시는 미국 소매판매 지표와 마이크론 실적에 주목합니다.","why":"마이크론 실적은 삼성전자·SK하이닉스 주가 흐름에도 영향을 줍니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261212046500002"},
+    {"cat":"생활","title":"내일(14일) 강원 산지 최대 40cm 폭설, 남부·제주는 비","sum":"월요일인 14일 강원 산지에 많은 눈이 내리고 남부지방과 제주도를 중심으로 비가 오겠습니다. 강원 산지 곳곳에 대설주의보가, 서해와 제주 먼바다에는 풍랑주의보가 내려졌습니다.","why":"출근길 강원·영동 지역 이동은 미리 교통 상황을 확인하세요.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213042900004"},
+    {"cat":"생활","title":"택배비 4천원 내려다 270만원 결제, 스미싱 주의보","sum":"금융감독원이 택배 재배송비, 교통 범칙금 등을 사칭한 스미싱 주의보를 냈습니다. 4천원을 내려다 270만원이, 1만5천원 범칙금을 내려다 650만원이 결제된 사례가 나왔습니다.","why":"문자 속 링크로 결제하지 말고, 공식 앱이나 사이트에서 직접 확인하세요.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261212039900002"},
+    {"cat":"세계","title":"세르비아 폭발물 공장 연쇄 폭발, 13명 사망·1,700여명 부상","sum":"세르비아의 폭발물 공장에서 연쇄 폭발이 일어나 13명이 숨지고 부상자가 1,700명을 넘었습니다. 당국은 사보타주 가능성도 배제하지 않고 있으며, 사흘간 국가 애도 기간을 선포했습니다. 주민들은 아직 집으로 돌아가지 못하고 있습니다.","why":"원인이 고의적 공격으로 드러나면 유럽 안보 문제로 커질 수 있습니다.","src":"BBC","url":"https://www.bbc.co.uk/news/articles/c6jrevxpgnrgo"},
+    {"cat":"세계","title":"푸틴, 신형 ICBM '사르마트' 실전 배치 공개","sum":"푸틴 러시아 대통령이 신형 대륙간탄도미사일 사르마트를 실전 배치했다고 밝혔습니다. 한편 러시아와 우크라이나는 트럼프 대통령이 지지하는 성탄절·새해 휴전안에 지지 신호를 보냈습니다.","why":"휴전 논의와 무력 과시가 동시에 진행되는 흐름입니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213049100108"},
+    {"cat":"세계","title":"미국, G20 앞두고 멕시코에 '301조' 카드","sum":"미국이 멕시코의 산업 정책을 불공정 무역 관행으로 보고 추가 관세 가능성을 내비쳤습니다. '구조적 과잉생산'을 문제 삼았습니다. 같은 날 캐나다와 인도는 양국 관세 대부분을 없애거나 낮추는 무역협정 타결을 발표했습니다.","why":"멕시코에 공장을 둔 한국 기업들도 관세 영향권에 들 수 있습니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213048700009"},
+    {"cat":"경제","title":"오픈AI, 내년 초 상장 추진","sum":"챗GPT 개발사 오픈AI가 내년 연초를 상장 목표 시점으로 잡고 관련 업계에 알린 것으로 전해졌습니다. 매출 부진 속에 나온 결정입니다.","why":"AI 기업 자금 조달 우려로 흔들린 증시에 또 하나의 변수입니다.","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213009000091"},
+    {"cat":"스포츠","title":"서승재·김원호, 월드투어 파이널스 남자복식 2연패","sum":"배드민턴 남자복식 서승재·김원호 조가 BWF 월드투어 파이널스에서 2년 연속 우승했습니다. 굴곡이 많았던 2026년을 정상에서 마무리했습니다.","why":"","src":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261213044600007"}
+  ]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('news').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const [y,m,d]=D.date.split('-').map(Number);
+const wd='일월화수목금토'[new Date(y,m-1,d).getDay()];
+$('day').textContent=d;
+$('mon').innerHTML=`${y}년 ${m}월, ${wd}요일<small>업데이트 ${esc(D.updated)}</small>`;
+$('lead').innerHTML=esc(D.lead).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+$('foot').textContent='매일 아침 7시 전후로 새로 정리됩니다. 요약은 각 언론 보도를 바탕으로 했으니, 자세한 내용은 원문 기사에서 확인하세요.';
+const items=D.items.map((it,i)=>({...it,i}));
+const cats=['전체',...new Set(items.map(i=>i.cat))];
+let cur='전체',shown=[];
+const deck=$('deck'),cc=c=>`var(--c-${c},var(--c-국내))`;
+function draw(){
+  $('chips').innerHTML=cats.map(c=>{const k=c==='전체'?items.length:items.filter(i=>i.cat===c).length;return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}<span class="k">${k}</span></button>`}).join('');
+  shown=items.filter(it=>cur==='전체'||it.cat===cur);
+  deck.innerHTML=shown.length?shown.map(it=>`<article class="card${it.top?' lead1':''}" style="--cc:${cc(it.cat)}" data-i="${it.i}">
+    <div class="cat"><i></i>${esc(it.cat)}${it.top?'<em>오늘의 톱</em>':''}</div>
+    <h2>${esc(it.title)}</h2>
+    <p>${esc(it.sum)}</p>
+    ${it.why?`<div class="why"><b>왜 중요해</b>${esc(it.why)}</div>`:''}
+    <div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>
+  </article>`).join(''):'<div class="empty">이 분야 뉴스가 없습니다.</div>';
+  deck.scrollLeft=0;sync();
+}
+function idx(){const cs=[...deck.children];let b=0,bd=1e9;cs.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-deck.offsetLeft-20-deck.scrollLeft+0);if(dd<bd){bd=dd;b=i}});return b}
+function sync(){
+  const n=shown.length,i=n?idx():0,end=deck.scrollLeft+deck.clientWidth>=deck.scrollWidth-4;
+  $('count').innerHTML=n?`${end?n:i+1}<span> / ${n}장</span>`:'';
+  $('prev').disabled=!n||deck.scrollLeft<4;$('next').disabled=!n||end;
+}
+function go(dir){const cs=[...deck.children];const t=cs[Math.max(0,Math.min(cs.length-1,idx()+dir))];if(t)deck.scrollTo({left:t.offsetLeft-deck.offsetLeft-20})}
+$('prev').addEventListener('click',()=>go(-1));
+$('next').addEventListener('click',()=>go(1));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+let raf=0;deck.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(sync)});
+const ro=new ResizeObserver(sync);ro.observe(deck);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw()});
+$('list').innerHTML=items.map(it=>`<li><button type="button" data-i="${it.i}" style="--cc:${cc(it.cat)}"><i></i><span>${esc(it.title)}</span></button></li>`).join('');
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cur!=='전체'){cur='전체';draw()}const c=deck.querySelector(`[data-i="${b.dataset.i}"]`);if(c){deck.scrollTo({left:c.offsetLeft-deck.offsetLeft-20});deck.scrollIntoView({block:'nearest'});deck.focus({preventScroll:true})}});
+draw();
+}
+</script>
+</body>
+</html>
