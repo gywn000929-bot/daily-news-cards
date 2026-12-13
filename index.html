@@ -4,95 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘의 뉴스 카드</title>
-<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드뉴스. 분야마다 색이 꽉 찬 카드를 인스타그램 카드뉴스처럼 옆으로 넘겨 읽고, 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 국내·경제·생활·세계·스포츠로 거르고 원문 기사로 이동할 수 있다. 모닝 브리핑, 뉴스 아카이브.">
+<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드. 하늘색 점무늬 바탕 위 다이어리 속지처럼 굵은 테두리와 둥근 상자, 알약 라벨로 꾸몄고, 뉴스 카드를 옆으로 넘겨 읽는다. 월별 색 탭이 달린 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 귀여운 다이어리, 다꾸 스타일 뉴스 브리핑.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light dark;
---bg:light-dark(#f4f4f1,#111318);--card:light-dark(#fff,#18191d);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#6b707c,#9a9fab);--line:light-dark(#e4e6eb,#2a2c32);--soft:light-dark(#eef0f3,#22242a);
---acc:light-dark(#2340d8,#8fa3ff);
---c-국내:#2340d8;--c-경제:#0f7b55;--c-생활:#d9531a;--c-세계:#6a3fd6;--c-스포츠:#0b7891}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800&family=Jua&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;
+--ink:#2b2d3a;--mute:#6f7385;--line:#2b2d3a;--hair:#d8dbe6;--paper:#fff;--soft:#f3f5fa;--acc:#3b92d6;--red:#ec5f7e;--blue:#3b92d6;
+--c-국내:#f06b88;--c-경제:#3b92d6;--c-생활:#ffd24d;--c-세계:#9d84e6;--c-스포츠:#5cc28a;
+--s-국내:#ffe3ea;--s-경제:#dcefff;--s-생활:#fff4c7;--s-세계:#ece6ff;--s-스포츠:#dcf5e6;
+--t-생활:#2b2d3a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+html{background:#cfe8fb}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
+background:radial-gradient(circle,#fff 2.2px,transparent 2.6px) 0 0/36px 36px,linear-gradient(180deg,#cfe8fb 0%,#dcefff 45%,#dff3dc 100%);background-attachment:fixed;padding:18px 10px 28px}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.card :focus-visible{outline-color:#fff}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{padding:44px 0 0}
-.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 22px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.day{font-weight:800;font-size:clamp(84px,17vw,140px);line-height:.8;letter-spacing:-.05em;color:var(--ink);grid-row:span 2}
-.mon{font-weight:700;font-size:clamp(17px,2.2vw,20px);line-height:1.3}
-.mon small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
-h1{margin:0;font-weight:600;font-size:14px;color:var(--mute)}
-.lead{margin:26px 0 0;font-size:clamp(19px,2.4vw,23px);font-weight:400;line-height:1.6;max-width:32em;color:var(--ink)}
-.lead b{font-weight:800}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:26px 0 6px;scrollbar-width:none}
-.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--soft);font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chips .k{font-weight:400;opacity:.55;margin-left:6px}
-.deckbar{display:flex;align-items:center;gap:16px;padding:22px 0 14px}
-.count{font-weight:700;font-size:14px;flex:none;font-variant-numeric:tabular-nums}
-.count span{color:var(--mute);font-weight:400}
-.prog{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
-.nav{display:flex;gap:6px;flex:none}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;line-height:1;transition:border-color .15s}
-.nav button:not(:disabled):hover{border-color:var(--ink)}
-.nav button:disabled{opacity:.35;cursor:default}
-.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 28px;margin:0 -20px;scroll-padding:0 20px;scrollbar-width:none}
-.deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(84vw,380px);min-height:min(130vw,560px);scroll-snap-align:start;background:var(--cc);color:#fff;border-radius:28px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px}
-.card.lead1{flex-basis:min(84vw,500px)}
-.cat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
-.cat i{display:none}
-.cat span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px}
-.cat em{font-style:normal;font-weight:700;margin-left:auto;background:#fff;color:var(--cc);border-radius:999px;padding:3px 12px}
-.card h2{margin:6px 0 0;font-weight:800;font-size:26px;line-height:1.32;letter-spacing:-.025em}
-.card.lead1 h2{font-size:clamp(27px,3.2vw,32px)}
-.card p{margin:0;color:rgba(255,255,255,.9);font-size:15.5px}
-.why{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6}
-.why b{display:block;font-weight:700;font-size:12.5px;color:rgba(255,255,255,.75);margin-bottom:2px}
-.src{margin-top:auto;padding-top:6px}
-.src a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--cc);font-weight:800;font-size:14px;text-decoration:none}
-.src a:hover{background:rgba(255,255,255,.88)}
-.list{padding:18px 0 8px}
-.list h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--mute)}
-.list ol{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:40px}
-.list li{break-inside:avoid;border-top:1px solid var(--line)}
-.list button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:13px 0;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
-.list button i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--cc);transform:translateY(-3px)}
-.list button:hover span{text-decoration:underline;text-underline-offset:3px}
-footer{padding:32px 0 56px;font-size:13px;color:var(--mute)}
-.empty{padding:40px 0;color:var(--mute)}
-.top{position:relative}
-.calbtn{position:absolute;right:0;top:0;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
-.calbtn[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cal{margin-top:18px;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 12px}
-.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.calhead strong{font-size:16px}
-.calhead button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.paper{max-width:1180px;margin:0 auto;background:var(--paper);border:2.5px solid var(--line);border-radius:30px;padding:8px}
+.inner{border:2px dashed #a9d3f3;border-radius:22px;padding:0 0 8px;overflow:hidden}
+.wrap{padding:0 18px}
+.jua{font-family:"Jua","Gothic A1",sans-serif;font-weight:400}
+header{padding:26px 0 0}
+.top{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;padding-bottom:20px}
+.day{font-family:"Jua",sans-serif;font-size:clamp(84px,18vw,136px);line-height:.85;letter-spacing:-.02em;grid-row:span 2;color:var(--ink)}
+.mon{font-family:"Jua",sans-serif;font-size:clamp(20px,2.6vw,26px);line-height:1.25;color:var(--blue)}
+.mon small{display:block;font-family:"Gothic A1",sans-serif;font-weight:500;font-size:13px;color:var(--mute);margin-top:4px}
+h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px}
+.calbtn{position:absolute;right:0;top:0;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#ffd24d;font-weight:800;font-size:14px;cursor:pointer}
+.calbtn[aria-expanded=true]{background:var(--ink);color:#fff}
+.cal[hidden]{display:none}
+.cal{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.calbox{flex:1;max-width:360px;border:2px solid var(--line);border-radius:18px;padding:12px 12px 10px;background:#fff}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calhead strong{font-family:"Jua",sans-serif;font-weight:400;font-size:15px;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 14px}
+.calhead button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1}
 .calhead button:disabled{opacity:.3;cursor:default}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
-.wd span{font-size:12px;color:var(--mute);padding:4px 0}
-.grid7 button,.grid7 .x{height:42px;border-radius:12px;border:0;background:none;font-size:15px;font-variant-numeric:tabular-nums;position:relative}
-.grid7 .x{display:flex;align-items:center;justify-content:center;color:var(--mute);opacity:.45}
-.grid7 button{cursor:pointer;font-weight:700}
-.grid7 button::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
-.grid7 button:hover{background:var(--soft)}
-.grid7 button[aria-current=date]{background:var(--ink);color:var(--bg)}
-.grid7 button[aria-current=date]::after{background:var(--bg)}
-.calnote{margin:8px 2px 0;font-size:12.5px;color:var(--mute)}
-.old{display:none;margin-top:14px;font-size:14px;color:var(--mute)}
+.wd span{font-size:12px;color:var(--mute);padding:2px 0}
+.wd span:first-child,.grid7 .sun{color:var(--red)}.wd span:last-child,.grid7 .sat{color:var(--blue)}
+.grid7 button,.grid7 .x{height:38px;border-radius:50%;border:0;background:none;font-size:14px;font-variant-numeric:tabular-nums}
+.grid7 .x{display:flex;align-items:center;justify-content:center;opacity:.5}
+.grid7 button{cursor:pointer;font-weight:800;background:#fff4c7;border:2px solid var(--line);width:38px;justify-self:center}
+.grid7 button:hover{background:#ffd24d}
+.grid7 button[aria-current=date]{background:var(--ink);color:#fff}
+.calnote{margin:6px 2px 0;font-size:12px;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(2,40px);gap:4px}
+.tabs button{height:34px;border:2px solid var(--line);border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:var(--tb)}
+.tabs button:disabled{opacity:.3;cursor:default}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.old{display:none;margin:4px 0 0;font-size:14px;color:var(--mute)}
 .old.on{display:block}
-.old button{border:0;background:none;padding:0;color:var(--acc);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
-@media(max-width:600px){.top{padding-top:52px}}
-@media(min-width:900px){.card{flex-basis:360px}.card.lead1{flex-basis:520px}}
+.old button{border:0;background:none;padding:0;color:var(--blue);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.lead{margin:6px 0 0;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fffbea;font-size:clamp(17px,2.2vw,20px);line-height:1.65;max-width:40em}
+.lead b{font-weight:800;background:linear-gradient(transparent 60%,#ffd24d 60%)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips .k{font-weight:500;opacity:.6;margin-left:5px}
+.deckbar{display:flex;align-items:center;gap:14px;padding:16px 0 12px}
+.count{font-family:"Jua",sans-serif;font-size:16px;flex:none}
+.count span{color:var(--mute)}
+.prog{flex:1;height:10px;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.prog i{display:block;height:100%;width:0;background:#ffd24d;transition:width .25s}
+.nav{display:flex;gap:6px;flex:none}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:18px;font-weight:800;line-height:1}
+.nav button:disabled{opacity:.3;cursor:default}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 22px;margin:0 -18px;scroll-padding:0 18px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(82vw,370px);scroll-snap-align:start;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--cc)}
+.card.lead1{flex-basis:min(82vw,480px)}
+.cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.cat span{background:var(--cc);color:var(--ct,#fff);border:2px solid var(--line);border-radius:999px;padding:1px 14px}
+.cat em{font-style:normal;margin-left:auto;font-family:"Jua",sans-serif;font-size:14px;color:var(--red)}
+.card h2{margin:2px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;line-height:1.38}
+.card.lead1 h2{font-size:clamp(24px,3vw,28px)}
+.card p{margin:0;font-size:15.5px;color:#3b3e4d}
+.why{background:var(--cs);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6}
+.why b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:14px;margin-bottom:2px}
+.src{margin-top:auto;padding-top:4px}
+.src a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--cs);font-weight:800;font-size:14px;text-decoration:none}
+.src a:hover{background:var(--cc);color:var(--ct,#fff)}
+.list{padding:14px 0 4px}
+.list h3{margin:0 0 8px;font-family:"Jua",sans-serif;font-weight:400;font-size:20px}
+.list ol{list-style:none;margin:0;padding:14px 16px;columns:2 320px;column-gap:28px;border:2px solid var(--line);border-radius:18px}
+.list li{break-inside:avoid;border-bottom:1.5px dashed var(--hair)}
+.list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.list button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cc);border:1.5px solid var(--line);transform:translateY(-1px)}
+.list button:hover span{text-decoration:underline;text-underline-offset:3px}
+footer{padding:20px 0 10px;font-size:12.5px;color:var(--mute);text-align:center}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:600px){.top{padding-top:50px}.tabs{grid-template-columns:repeat(2,34px)}.cal{flex-wrap:nowrap}}
+@media(min-width:900px){.card{flex-basis:350px}.card.lead1{flex-basis:500px}.wrap{padding:0 28px}.deck{padding:2px 28px 24px;margin:0 -28px;scroll-padding:0 28px}}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="paper"><div class="inner">
 <header><div class="wrap">
   <div class="top">
     <div class="day" id="day"></div>
@@ -101,10 +108,13 @@ footer{padding:32px 0 56px;font-size:13px;color:var(--mute)}
     <button type="button" class="calbtn" id="calbtn" aria-expanded="false" aria-controls="cal">달력</button>
   </div>
   <div class="cal" id="cal" hidden>
+   <div class="calbox">
     <div class="calhead"><button type="button" id="pm" aria-label="이전 달">‹</button><strong id="ml"></strong><button type="button" id="nm" aria-label="다음 달">›</button></div>
     <div class="grid7 wd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid7" id="days"></div>
     <p class="calnote" id="calnote"></p>
+   </div>
+   <div class="tabs" id="tabs" aria-label="월 고르기"></div>
   </div>
   <p class="old" id="old"></p>
   <p class="lead" id="lead">뉴스를 불러오는 중이에요.</p>
@@ -119,12 +129,13 @@ footer{padding:32px 0 56px;font-size:13px;color:var(--mute)}
   <section class="list"><h3>제목만 한눈에</h3><ol id="list"></ol></section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
+</div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cc=c=>`var(--c-${c},var(--c-국내))`;
+const cc=c=>`var(--c-${c},var(--c-국내));--cs:var(--s-${c},var(--s-국내));--ct:var(--t-${c},#fff)`;
 const WD='일월화수목금토';
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
 const deck=$('deck');
@@ -156,7 +167,7 @@ function go(dir){const cs=[...deck.children];const t=cs[Math.max(0,Math.min(cs.l
 function show(data){
   D=data;const t=pd(D.date);
   $('day').textContent=t.d;
-  $('mon').innerHTML=`${t.y}년 ${t.m}월, ${WD[t.w]}요일<small>업데이트 ${esc(D.updated)}</small>`;
+  $('mon').innerHTML=`${t.y}년 ${t.m}월 ${WD[t.w]}요일<small>업데이트 ${esc(D.updated)}</small>`;
   $('lead').innerHTML=esc(D.lead).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
   const old=$('old');
   if(D.date!==latest){old.innerHTML=`${t.m}월 ${t.d}일 카드를 보고 있어요. <button type="button" id="tolatest">최신 카드로 돌아가기</button>`;old.classList.add('on')}else{old.textContent='';old.classList.remove('on')}
@@ -181,15 +192,20 @@ function cal(){
   const first=new Date(vy,vm-1,1).getDay(),n=new Date(vy,vm,0).getDate();
   let h='';for(let i=0;i<first;i++)h+='<span></span>';
   for(let d=1;d<=n;d++){const k=`${vy}-${String(vm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    h+=has.has(k)?`<button type="button" data-d="${k}" aria-label="${vm}월 ${d}일 뉴스 보기"${D&&D.date===k?' aria-current="date"':''}>${d}</button>`:`<span class="x">${d}</span>`}
+    const dw=(first+d-1)%7,wc=dw===0?' class="sun"':dw===6?' class="sat"':'';
+    h+=has.has(k)?`<button type="button"${wc} data-d="${k}" aria-label="${vm}월 ${d}일 뉴스 보기"${D&&D.date===k?' aria-current="date"':''}>${d}</button>`:`<span class="x${dw===0?' sun':dw===6?' sat':''}">${d}</span>`}
   $('days').innerHTML=h;
   const ym=vy*12+vm,f=pd(dates[0]||latest),l=pd(latest);
   $('pm').disabled=ym<=f.y*12+f.m;$('nm').disabled=ym>=l.y*12+l.m;
-  $('calnote').textContent=`점이 있는 날짜를 누르면 그날 카드를 볼 수 있어요. 지금까지 ${dates.length}일치가 쌓였어요.`;
+  const TB=['#ffd6df','#e6ddff','#fff1b8','#ffd6e8','#d9f2cf','#cfe6fb','#dcd9ff','#c9f0ea','#ffe2c4','#ffd2c2','#ffe9b8','#d2e8ff'];
+  const hm=new Set(dates.filter(x=>x.startsWith(vy+'-')).map(x=>+x.slice(5,7)));
+  $('tabs').innerHTML=TB.map((c,i)=>`<button type="button" style="--tb:${c}" data-m="${i+1}" aria-pressed="${vm===i+1}"${hm.has(i+1)?'':' disabled'}>${i+1}</button>`).join('');
+  $('calnote').textContent=`색칠된 날짜를 누르면 그날 카드를 볼 수 있어요. 지금까지 ${dates.length}일치가 쌓였어요.`;
 }
 $('calbtn').addEventListener('click',()=>{const c=$('cal'),o=c.hidden;c.hidden=!o;$('calbtn').setAttribute('aria-expanded',o)});
 $('pm').addEventListener('click',()=>{vm--;if(vm<1){vm=12;vy--}cal()});
 $('nm').addEventListener('click',()=>{vm++;if(vm>12){vm=1;vy++}cal()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){vm=+b.dataset.m;cal()}});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.d)});
 $('old').addEventListener('click',e=>{if(e.target.id==='tolatest')pick(latest)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(dates.includes(h)&&(!D||D.date!==h))load(h)});
