@@ -27,5 +27,7 @@ WebFetch는 국내 언론 사이트에서 robots로 막히는 경우가 많다. 
 get_artifact로 현재 version → edit_version으로 데이터 블록 전체 교체(old_text는 `<script id="news" type="application/json">`부터 그 블록의 `</script>`까지).
 충돌하면 read_artifact로 다시 읽고 재시도. 게시 후 `/mnt/project-files/news/index.html`도 같은 내용으로 갱신.
 
+GitHub 저장소 `gywn000929-bot/daily-news-cards`(프로젝트에 연결됨)의 `index.html`도 같은 내용으로 바꿔 main에 바로 커밋·푸시한다(커밋 메시지: `뉴스 카드 YYYY-MM-DD`). 데이터 블록 외에는 건드리지 않는다.
+
 ## 5. 마무리
 오늘의 lead와 카드 수를 한 줄로 남긴다.
