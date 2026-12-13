@@ -4,64 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘의 뉴스 카드</title>
-<meta name="claude:search" content="매일 아침 갱신되는 오늘의 핵심 뉴스 브리핑. 코발트색 머리띠에 큰 날짜와 오늘의 한 줄 요약이 있고, 아래에서 뉴스 카드를 한 장씩 옆으로 넘겨 읽는다. 분야별로 거르고 원문 기사로 이동할 수 있으며, 아래에는 제목만 모은 한눈에 보기 목록이 있다. 모닝 브리핑, 카드뉴스, 데일리 뉴스 다이제스트.">
+<meta name="claude:search" content="매일 아침 갱신되는 오늘의 핵심 뉴스 브리핑. 큰 날짜와 오늘의 한 줄 요약 아래에서 뉴스 카드를 한 장씩 옆으로 넘겨 읽는다. 흰 바탕에 얇은 선과 코발트색 포인트만 쓴 깔끔한 디자인이며, 분야별로 거르고 원문 기사로 이동할 수 있다. 모닝 브리핑, 카드뉴스, 데일리 뉴스 다이제스트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---band:light-dark(#2340d8,#1a2b8f);--bandink:#fff;
---bg:light-dark(#dfe5f5,#0f1424);--card:light-dark(#fff,#1a2033);--ink:light-dark(#141a2e,#eef1fa);--mute:light-dark(#566079,#a3acc4);--line:light-dark(#c9d1e6,#2c3450);
---sun:#ffd23f;--sunbg:light-dark(#fff6d1,#3a3212);
---c-국내:light-dark(#2340d8,#8ea2ff);--c-경제:light-dark(#0f8a5f,#4fd1a0);--c-생활:light-dark(#c2410c,#ff9a5c);--c-세계:light-dark(#7c3aed,#c4a5ff);--c-스포츠:light-dark(#0e7490,#5fd4ea)}
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f8,#0f1013);--card:light-dark(#fff,#18191d);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#6b707c,#9a9fab);--line:light-dark(#e4e6eb,#2a2c32);--soft:light-dark(#eef0f3,#22242a);
+--acc:light-dark(#2340d8,#8fa3ff);
+--c-국내:light-dark(#2340d8,#8fa3ff);--c-경제:light-dark(#12805c,#5ccf9f);--c-생활:light-dark(#c2570c,#f59e5b);--c-세계:light-dark(#6d4bd8,#b9a3ff);--c-스포츠:light-dark(#0e7490,#5fcde3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:var(--band);color:var(--bandink);padding:40px 0 0}
-.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
-.day{font-weight:900;font-size:clamp(88px,20vw,168px);line-height:.82;letter-spacing:-.04em;grid-row:span 2}
-.mon{font-weight:800;font-size:clamp(18px,2.6vw,24px);line-height:1.2}
-.mon small{display:block;font-weight:600;font-size:15px;opacity:.8;margin-top:4px}
-h1{margin:0;font-weight:900;font-size:clamp(15px,2vw,17px);opacity:.9}
-.lead{margin:22px 0 0;font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.5;max-width:34em}
-.lead b{background:var(--sun);color:#141a2e;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:none}
-.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
-.chips .k{font-weight:600;opacity:.7;margin-left:4px}
-.deckbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 12px}
-.count{font-weight:800;font-size:15px}
-.count span{color:var(--mute);font-weight:600}
-.nav{display:flex;gap:8px}
-.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-size:20px;font-weight:800}
-.nav button:disabled{opacity:.3;cursor:default}
-.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 24px;margin:0 -20px;scroll-padding:0 20px;scrollbar-width:thin}
-.card{flex:0 0 min(86vw,400px);scroll-snap-align:start;background:var(--card);border-radius:20px;padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--cc)}
-.card.lead1{flex-basis:min(86vw,520px)}
-.cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--cc)}
-.cat i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
-.cat em{font-style:normal;color:var(--ink);background:var(--sunbg);border-radius:6px;padding:1px 8px;font-size:13px}
-.card h2{margin:0;font-weight:900;font-size:22px;line-height:1.35;letter-spacing:-.01em}
-.card.lead1 h2{font-size:clamp(24px,3vw,28px)}
-.card p{margin:0}
-.why{background:var(--sunbg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55}
-.why b{font-weight:800;margin-right:6px}
-.src{margin-top:auto;padding-top:4px;font-size:14px;color:var(--mute)}
-.src a{color:var(--ink);font-weight:800;text-decoration-color:var(--cc);text-decoration-thickness:2px;text-underline-offset:4px}
-.list{padding:12px 0 8px}
-.list h3{margin:0 0 8px;font-size:18px;font-weight:900}
-.list ol{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:32px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 0}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 22px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.day{font-weight:300;font-size:clamp(84px,17vw,140px);line-height:.8;letter-spacing:-.05em;color:var(--acc);grid-row:span 2}
+.mon{font-weight:700;font-size:clamp(17px,2.2vw,20px);line-height:1.3}
+.mon small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+h1{margin:0;font-weight:600;font-size:14px;color:var(--mute)}
+.lead{margin:26px 0 0;font-size:clamp(19px,2.4vw,23px);font-weight:400;line-height:1.6;max-width:32em;color:var(--ink)}
+.lead b{font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:26px 0 6px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--soft);font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips .k{font-weight:400;opacity:.55;margin-left:6px}
+.deckbar{display:flex;align-items:center;gap:16px;padding:22px 0 14px}
+.count{font-weight:700;font-size:14px;flex:none;font-variant-numeric:tabular-nums}
+.count span{color:var(--mute);font-weight:400}
+.prog{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.nav{display:flex;gap:6px;flex:none}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;line-height:1;transition:border-color .15s}
+.nav button:not(:disabled):hover{border-color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 28px;margin:0 -20px;scroll-padding:0 20px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(84vw,380px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px}
+.card.lead1{flex-basis:min(84vw,500px)}
+.cat{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.cat i{width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.cat em{font-style:normal;color:var(--acc);font-weight:700;margin-left:auto}
+.card h2{margin:0;font-weight:700;font-size:21px;line-height:1.4;letter-spacing:-.02em}
+.card.lead1 h2{font-size:clamp(23px,2.8vw,26px)}
+.card p{margin:0;color:light-dark(#3c404a,#c4c8d1);font-size:15.5px}
+.why{border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.6}
+.why b{display:block;font-weight:600;font-size:13px;color:var(--mute);margin-bottom:2px}
+.src{margin-top:auto;padding-top:2px;font-size:14px}
+.src a{font-weight:600;color:var(--mute);text-decoration:none}
+.src a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.list{padding:18px 0 8px}
+.list h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--mute)}
+.list ol{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:40px}
 .list li{break-inside:avoid;border-top:1px solid var(--line)}
-.list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}
-.list button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cc);transform:translateY(-2px)}
-.list button:hover span{text-decoration:underline}
-footer{padding:28px 0 48px;font-size:13px;color:var(--mute)}
+.list button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:13px 0;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+.list button i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--cc);transform:translateY(-3px)}
+.list button:hover span{text-decoration:underline;text-underline-offset:3px}
+footer{padding:32px 0 56px;font-size:13px;color:var(--mute)}
 .empty{padding:40px 0;color:var(--mute)}
-@media(min-width:900px){.card{flex-basis:380px}.card.lead1{flex-basis:560px}}
+@media(min-width:900px){.card{flex-basis:360px}.card.lead1{flex-basis:520px}}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -76,7 +80,7 @@ footer{padding:28px 0 48px;font-size:13px;color:var(--mute)}
 </div></header>
 <main class="wrap">
   <div class="deckbar">
-    <div class="count" id="count" aria-live="polite"></div>
+    <div class="count" id="count" aria-live="polite"></div><div class="prog" aria-hidden="true"><i id="prog"></i></div>
     <div class="nav"><button type="button" id="prev" aria-label="이전 카드">‹</button><button type="button" id="next" aria-label="다음 카드">›</button></div>
   </div>
   <div class="deck" id="deck" tabindex="0" aria-label="뉴스 카드, 옆으로 넘겨 보세요"></div>
@@ -127,7 +131,7 @@ function draw(){
     <div class="cat"><i></i>${esc(it.cat)}${it.top?'<em>오늘의 톱</em>':''}</div>
     <h2>${esc(it.title)}</h2>
     <p>${esc(it.sum)}</p>
-    ${it.why?`<div class="why"><b>왜 중요해</b>${esc(it.why)}</div>`:''}
+    ${it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:''}
     <div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>
   </article>`).join(''):'<div class="empty">이 분야 뉴스가 없습니다.</div>';
   deck.scrollLeft=0;sync();
@@ -136,7 +140,7 @@ function idx(){const cs=[...deck.children];let b=0,bd=1e9;cs.forEach((c,i)=>{con
 function sync(){
   const n=shown.length,i=n?idx():0,end=deck.scrollLeft+deck.clientWidth>=deck.scrollWidth-4;
   $('count').innerHTML=n?`${end?n:i+1}<span> / ${n}장</span>`:'';
-  $('prev').disabled=!n||deck.scrollLeft<4;$('next').disabled=!n||end;
+  $('prog').style.width=n?((end?n:i+1)/n*100)+'%':'0';$('prev').disabled=!n||deck.scrollLeft<4;$('next').disabled=!n||end;
 }
 function go(dir){const cs=[...deck.children];const t=cs[Math.max(0,Math.min(cs.length-1,idx()+dir))];if(t)deck.scrollTo({left:t.offsetLeft-deck.offsetLeft-20})}
 $('prev').addEventListener('click',()=>go(-1));
