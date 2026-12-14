@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드. 하늘색 점무늬 바탕 위 다이어리 속지처럼 굵은 테두리와 둥근 상자, 알약 라벨로 꾸몄고, 가장 큰 뉴스 하나를 크게 보여 주고 나머지는 분야별 작은 카드로 묶어, 누르면 펼쳐 읽는다. 월별 색 탭이 달린 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 귀여운 다이어리, 다꾸 스타일 뉴스 브리핑.">
+<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드. 하늘색 점무늬 바탕 위 다이어리 속지처럼 굵은 테두리와 둥근 상자, 알약 라벨로 꾸몄고, 뉴스 카드를 격자로 펼쳐 놓고 위아래로 넘기며 읽는다. 월별 색 탭이 달린 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 귀여운 다이어리, 다꾸 스타일 뉴스 브리핑.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800&family=Jua&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light;
@@ -73,10 +73,14 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
 .chips .k{font-weight:500;opacity:.6;margin-left:5px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--cc)}
 .cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
 .cat span{background:var(--cc);color:var(--ct,#fff);border:2px solid var(--line);border-radius:999px;padding:1px 14px}
 .cat .out{margin-left:auto;font-size:12.5px;color:var(--mute);border:1.5px dashed var(--hair);border-radius:999px;padding:1px 10px;white-space:nowrap}
 .cat em{font-style:normal;font-family:"Jua",sans-serif;font-size:14px;color:var(--red)}
+.card h2{margin:2px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;line-height:1.38}
+.card.lead1 h2{font-size:clamp(24px,3vw,28px)}
+.card p{margin:0;font-size:15.5px;color:#3b3e4d}
 .why{background:var(--cs);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6}
 .why b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:14px;margin-bottom:2px}
 .src{margin-top:auto;padding-top:4px}
@@ -85,28 +89,14 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 footer{padding:20px 0 10px;font-size:12.5px;color:var(--mute);text-align:center}
 .empty{padding:40px 0;color:var(--mute)}
 @media(max-width:600px){.top{padding-top:50px}.tabs{grid-template-columns:repeat(2,34px)}.cal{flex-wrap:nowrap}}
-@media(min-width:900px){.view{padding:14px 0 10px}
+@media(min-width:900px){.card{flex-basis:350px}.card.lead1{flex-basis:500px}.wrap{padding:0 28px}
+.view{padding:14px 0 10px}
 .chips{position:sticky;top:0;z-index:5;background:#fff;margin:0 -18px;padding:14px 18px 10px}
 @media(min-width:900px){.chips{margin:0 -28px;padding:14px 28px 10px}}
-@media(max-width:600px){.hero{display:grid;grid-template-columns:1fr;gap:14px;border:2.5px solid var(--line);border-radius:24px;padding:22px;background:#fffbea;box-shadow:5px 5px 0 var(--cc)}
-.hero h2{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,34px);line-height:1.3}
-.hero p{margin:0;font-size:16px;color:#3b3e4d}
-@media(min-width:860px){.hero{grid-template-columns:1fr 1.1fr;align-items:start}.hero .hl{grid-row:span 3}}
-.sec{margin-top:26px}
-.sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:"Jua",sans-serif;font-weight:400;font-size:21px}
-.sec h3 i{width:14px;height:14px;border-radius:50%;background:var(--cc);border:2px solid var(--line)}
-.sec h3 small{font-family:"Gothic A1",sans-serif;font-size:13px;color:var(--mute)}
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.mc{border:2px solid var(--line);border-radius:18px;background:#fff;padding:14px 16px;box-shadow:3px 3px 0 var(--cc)}
-.mc summary{list-style:none;cursor:pointer}
-.mc summary::-webkit-details-marker{display:none}
-.mc .t{display:block;font-family:"Jua",sans-serif;font-size:18px;line-height:1.4}
-.mc .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:14.5px;color:#4a4d5c}
-.mc[open] .s{-webkit-line-clamp:unset}
-.mc .o{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
-.mc .more{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.mc .src a,@media(prefers-reduced-motion:no-preference){@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+.v-a{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.v-a .card.lead1{grid-column:1/-1}
+@media(min-width:900px){.v-a .card.lead1 p,.v-a .card.lead1 .why{max-width:46em}}
+@media(max-width:600px){@media(min-width:860px){</style>
 </head>
 <body>
 <div class="paper"><div class="inner">
@@ -150,20 +140,15 @@ $('foot').textContent='매일 오전 7시와 오후 5시 전후로 새 카드가
 
 const why=it=>it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:'';
 const link=it=>`<div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>`;
-const mini=it=>`<details class="mc" style="--cc:${cc(it.cat)}"><summary><span class="t">${esc(it.title)}</span><span class="s">${esc(it.sum)}</span><span class="o">${esc(it.src)} · 눌러서 더 보기</span></summary>
-    <div class="more">${why(it)}${link(it)}</div></details>`;
+const card=it=>`<article class="card${it.top?' lead1':''}" style="--cc:${cc(it.cat)}">
+    <div class="cat"><span>${esc(it.cat)}</span>${it.top?'<em>오늘의 톱</em>':''}${it.src?`<b class="out">${esc(it.src)}</b>`:''}</div>
+    <h2>${esc(it.title)}</h2><p>${esc(it.sum)}</p>${why(it)}${link(it)}</article>`;
 function draw(){
   $('chips').innerHTML=cats.map(c=>{const k=c==='전체'?items.length:items.filter(i=>i.cat===c).length;return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}<span class="k">${k}</span></button>`}).join('');
   shown=items.filter(it=>cur==='전체'||it.cat===cur);
   const v=$('view');
   if(!shown.length){v.className='view';v.innerHTML='<div class="empty">이 분야 뉴스가 없습니다.</div>';return}
-  {
-    v.className='view v-c';
-    const top=shown.find(i=>i.top)||shown[0],rest=shown.filter(i=>i!==top);
-    const sc=[...new Set(rest.map(i=>i.cat))];
-    v.innerHTML=`<article class="hero" style="--cc:${cc(top.cat)}"><div class="hl"><div class="cat"><span>${esc(top.cat)}</span>${top.top?'<em>오늘의 톱</em>':''}<b class="out">${esc(top.src)}</b></div><h2 style="margin-top:10px">${esc(top.title)}</h2></div><p>${esc(top.sum)}</p>${why(top)}${link(top)}</article>`+
-      sc.map(c=>{const xs=rest.filter(i=>i.cat===c);return `<section class="sec" style="--cc:${cc(c)}"><h3><i></i>${esc(c)}<small>${xs.length}개</small></h3><div class="mini">${xs.map(mini).join('')}</div></section>`}).join('');
-  }
+  v.className='view v-a';v.innerHTML=shown.map(card).join('');
 }
 const EDN={am:'오전',pm:'오후'};
 function eds(d){return d.editions&&d.editions.length?d.editions:[{ed:'am',updated:d.updated,lead:d.lead,items:d.items}]}
