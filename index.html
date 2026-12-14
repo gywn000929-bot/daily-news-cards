@@ -62,6 +62,11 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 .old{display:none;margin:4px 0 0;font-size:14px;color:var(--mute)}
 .old.on{display:block}
 .old button{border:0;background:none;padding:0;color:var(--blue);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.eds{display:flex;gap:6px;margin:6px 0 4px}
+.eds[hidden]{display:none}
+.eds button{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.eds button small{font-weight:500;opacity:.65;margin-left:6px}
+.eds button[aria-pressed=true]{background:#ffd24d}
 .lead{margin:6px 0 0;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fffbea;font-size:clamp(17px,2.2vw,20px);line-height:1.65;max-width:40em}
 .lead b{font-weight:800;background:linear-gradient(transparent 60%,#ffd24d 60%)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
@@ -82,7 +87,8 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 .card.lead1{flex-basis:min(82vw,480px)}
 .cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
 .cat span{background:var(--cc);color:var(--ct,#fff);border:2px solid var(--line);border-radius:999px;padding:1px 14px}
-.cat em{font-style:normal;margin-left:auto;font-family:"Jua",sans-serif;font-size:14px;color:var(--red)}
+.cat .out{margin-left:auto;font-size:12.5px;color:var(--mute);border:1.5px dashed var(--hair);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.cat em{font-style:normal;font-family:"Jua",sans-serif;font-size:14px;color:var(--red)}
 .card h2{margin:2px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;line-height:1.38}
 .card.lead1 h2{font-size:clamp(24px,3vw,28px)}
 .card p{margin:0;font-size:15.5px;color:#3b3e4d}
@@ -125,6 +131,7 @@ footer{padding:20px 0 10px;font-size:12.5px;color:var(--mute);text-align:center}
    <div class="tabs" id="tabs" aria-label="월 고르기"></div>
   </div>
   <p class="old" id="old"></p>
+  <div class="eds" id="eds" role="group" aria-label="오전·오후 판 고르기" hidden></div>
   <p class="lead" id="lead">뉴스를 불러오는 중이에요.</p>
   <div class="chips" id="chips" role="toolbar" aria-label="분야 고르기"></div>
 </div></header>
@@ -147,15 +154,15 @@ const cc=c=>`var(--c-${c},var(--c-국내));--cs:var(--s-${c},var(--s-국내));--
 const WD='일월화수목금토';
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
 const deck=$('deck');
-let dates=[],latest='',D=null,items=[],cats=[],cur='전체',shown=[],vy=0,vm=0;
+let dates=[],latest='',D=null,E=null,ei=0,items=[],cats=[],cur='전체',shown=[],vy=0,vm=0;
 const cache={};
-$('foot').textContent='매일 아침 7시 전후로 새 카드가 추가되고, 지난 날짜는 달력에서 다시 볼 수 있어요. 요약은 각 언론 보도를 바탕으로 했으니 자세한 내용은 원문 기사에서 확인하세요.';
+$('foot').textContent='매일 오전 7시와 오후 5시 전후로 새 카드가 추가되고, 지난 날짜는 달력에서 다시 볼 수 있어요. 요약은 각 언론 보도를 바탕으로 했으니 자세한 내용은 원문 기사에서 확인하세요.';
 
 function draw(){
   $('chips').innerHTML=cats.map(c=>{const k=c==='전체'?items.length:items.filter(i=>i.cat===c).length;return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}<span class="k">${k}</span></button>`}).join('');
   shown=items.filter(it=>cur==='전체'||it.cat===cur);
   deck.innerHTML=shown.length?shown.map(it=>`<article class="card${it.top?' lead1':''}" style="--cc:${cc(it.cat)}" data-i="${it.i}">
-    <div class="cat"><span>${esc(it.cat)}</span>${it.top?'<em>오늘의 톱</em>':''}</div>
+    <div class="cat"><span>${esc(it.cat)}</span>${it.top?'<em>오늘의 톱</em>':''}${it.src?`<b class="out">${esc(it.src)}</b>`:''}</div>
     <h2>${esc(it.title)}</h2>
     <p>${esc(it.sum)}</p>
     ${it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:''}
@@ -172,27 +179,34 @@ function sync(){
 }
 function go(dir){const cs=[...deck.children];const t=cs[Math.max(0,Math.min(cs.length-1,idx()+dir))];if(t)deck.scrollTo({left:t.offsetLeft-deck.offsetLeft-20})}
 
-function show(data){
-  D=data;const t=pd(D.date);
+const EDN={am:'오전',pm:'오후'};
+function eds(d){return d.editions&&d.editions.length?d.editions:[{ed:'am',updated:d.updated,lead:d.lead,items:d.items}]}
+function show(data,ed){
+  D=data;const t=pd(D.date),es=eds(D);
+  ei=es.findIndex(e=>e.ed===ed);if(ei<0)ei=es.length-1;E=es[ei];
+  const last=D.date===latest&&ei===es.length-1;
   $('day').textContent=t.d;
-  $('mon').innerHTML=`${t.y}년 ${t.m}월 ${WD[t.w]}요일<small>업데이트 ${esc(D.updated)}</small>`;
-  $('lead').innerHTML=esc(D.lead).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+  $('mon').innerHTML=`${t.y}년 ${t.m}월 ${WD[t.w]}요일<small>업데이트 ${esc(E.updated)}</small>`;
+  const eb=$('eds');eb.hidden=es.length<2;
+  eb.innerHTML=es.map((e,i)=>`<button type="button" data-e="${esc(e.ed)}" aria-pressed="${i===ei}">${esc(EDN[e.ed]||e.ed)}<small>${esc(String(e.updated||'').slice(11,16))}</small></button>`).join('');
+  $('lead').innerHTML=esc(E.lead).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
   const old=$('old');
-  if(D.date!==latest){old.innerHTML=`${t.m}월 ${t.d}일 카드를 보고 있어요. <button type="button" id="tolatest">최신 카드로 돌아가기</button>`;old.classList.add('on')}else{old.textContent='';old.classList.remove('on')}
-  items=D.items.map((it,i)=>({...it,i}));
+  if(!last){old.innerHTML=`${t.m}월 ${t.d}일${es.length>1?' '+esc(EDN[E.ed]||E.ed):''} 카드를 보고 있어요. <button type="button" id="tolatest">최신 카드로 돌아가기</button>`;old.classList.add('on')}else{old.textContent='';old.classList.remove('on')}
+  items=E.items.map((it,i)=>({...it,i}));
   cats=['전체',...new Set(items.map(i=>i.cat))];cur='전체';
   $('list').innerHTML=items.map(it=>`<li><button type="button" data-i="${it.i}" style="--cc:${cc(it.cat)}"><i></i><span>${esc(it.title)}</span></button></li>`).join('');
-  document.title=D.date===latest?'오늘의 뉴스 카드':`${t.m}월 ${t.d}일 뉴스 카드`;
+  document.title=last?'오늘의 뉴스 카드':`${t.m}월 ${t.d}일 뉴스 카드`;
   draw();
   vy=t.y;vm=t.m;cal();
 }
-async function load(date){
+const parseH=h=>{const m=/^(\d{4}-\d{2}-\d{2})(?:-(am|pm))?$/.exec(h);return m&&dates.includes(m[1])?{d:m[1],e:m[2]}:null};
+async function load(date,ed){
   try{
     if(!cache[date]){const r=await fetch(`data/${date}.json`,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);cache[date]=await r.json()}
-    show(cache[date]);
+    show(cache[date],ed);
   }catch(e){$('lead').textContent=`${date} 뉴스를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.`}
 }
-function pick(date){if(location.hash.slice(1)!==date)history.replaceState(null,'','#'+date);load(date)}
+function pick(date,ed){const h=ed?`${date}-${ed}`:date;if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);load(date,ed)}
 
 function cal(){
   const has=new Set(dates);
@@ -216,7 +230,8 @@ $('nm').addEventListener('click',()=>{vm++;if(vm>12){vm=1;vy++}cal()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){vm=+b.dataset.m;cal()}});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.d)});
 $('old').addEventListener('click',e=>{if(e.target.id==='tolatest')pick(latest)});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(dates.includes(h)&&(!D||D.date!==h))load(h)});
+window.addEventListener('hashchange',()=>{const h=parseH(location.hash.slice(1));if(h&&(!D||D.date!==h.d||(h.e&&E&&E.ed!==h.e)))load(h.d,h.e)});
+$('eds').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D)pick(D.date,b.dataset.e)});
 $('prev').addEventListener('click',()=>go(-1));
 $('next').addEventListener('click',()=>go(1));
 deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
@@ -228,8 +243,8 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 (async()=>{
   try{const r=await fetch('data/index.json',{cache:'no-cache'});const j=await r.json();dates=[...new Set(j.dates)].sort()}catch(e){$('lead').textContent='뉴스 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';return}
   latest=dates[dates.length-1];
-  const h=location.hash.slice(1);
-  load(dates.includes(h)?h:latest);
+  const h=parseH(location.hash.slice(1));
+  h?load(h.d,h.e):load(latest);
 })();
 }
 </script>
