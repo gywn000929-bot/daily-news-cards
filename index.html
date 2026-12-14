@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드. 하늘색 점무늬 바탕 위 다이어리 속지처럼 굵은 테두리와 둥근 상자, 알약 라벨로 꾸몄고, 뉴스 카드를 옆으로 넘겨 읽는다. 월별 색 탭이 달린 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 귀여운 다이어리, 다꾸 스타일 뉴스 브리핑.">
+<meta name="claude:search" content="매일 아침 갱신되고 날짜별로 쌓이는 핵심 뉴스 카드. 하늘색 점무늬 바탕 위 다이어리 속지처럼 굵은 테두리와 둥근 상자, 알약 라벨로 꾸몄고, 가장 큰 뉴스 하나를 크게 보여 주고 나머지는 분야별 작은 카드로 묶어, 누르면 펼쳐 읽는다. 월별 색 탭이 달린 달력에서 지난 날짜를 골라 그날 카드를 다시 본다. 귀여운 다이어리, 다꾸 스타일 뉴스 브리핑.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800&family=Jua&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light;
@@ -73,43 +73,39 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
 .chips .k{font-weight:500;opacity:.6;margin-left:5px}
-.deckbar{display:flex;align-items:center;gap:14px;padding:16px 0 12px}
-.count{font-family:"Jua",sans-serif;font-size:16px;flex:none}
-.count span{color:var(--mute)}
-.prog{flex:1;height:10px;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-.prog i{display:block;height:100%;width:0;background:#ffd24d;transition:width .25s}
-.nav{display:flex;gap:6px;flex:none}
-.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:18px;font-weight:800;line-height:1}
-.nav button:disabled{opacity:.3;cursor:default}
-.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 22px;margin:0 -18px;scroll-padding:0 18px;scrollbar-width:none}
-.deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(82vw,370px);scroll-snap-align:start;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--cc)}
-.card.lead1{flex-basis:min(82vw,480px)}
 .cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
 .cat span{background:var(--cc);color:var(--ct,#fff);border:2px solid var(--line);border-radius:999px;padding:1px 14px}
 .cat .out{margin-left:auto;font-size:12.5px;color:var(--mute);border:1.5px dashed var(--hair);border-radius:999px;padding:1px 10px;white-space:nowrap}
 .cat em{font-style:normal;font-family:"Jua",sans-serif;font-size:14px;color:var(--red)}
-.card h2{margin:2px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;line-height:1.38}
-.card.lead1 h2{font-size:clamp(24px,3vw,28px)}
-.card p{margin:0;font-size:15.5px;color:#3b3e4d}
 .why{background:var(--cs);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6}
 .why b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:14px;margin-bottom:2px}
 .src{margin-top:auto;padding-top:4px}
 .src a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--cs);font-weight:800;font-size:14px;text-decoration:none}
 .src a:hover{background:var(--cc);color:var(--ct,#fff)}
-.list{padding:14px 0 4px}
-.list h3{margin:0 0 8px;font-family:"Jua",sans-serif;font-weight:400;font-size:20px}
-.list ol{list-style:none;margin:0;padding:14px 16px;columns:2 320px;column-gap:28px;border:2px solid var(--line);border-radius:18px}
-.list li{break-inside:avoid;border-bottom:1.5px dashed var(--hair)}
-.list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
-.list button i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cc);border:1.5px solid var(--line);transform:translateY(-1px)}
-.list button:hover span{text-decoration:underline;text-underline-offset:3px}
 footer{padding:20px 0 10px;font-size:12.5px;color:var(--mute);text-align:center}
 .empty{padding:40px 0;color:var(--mute)}
 @media(max-width:600px){.top{padding-top:50px}.tabs{grid-template-columns:repeat(2,34px)}.cal{flex-wrap:nowrap}}
-@media(min-width:900px){.card{flex-basis:350px}.card.lead1{flex-basis:500px}.wrap{padding:0 28px}.deck{padding:2px 28px 24px;margin:0 -28px;scroll-padding:0 28px}}
-@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:900px){.view{padding:14px 0 10px}
+.chips{position:sticky;top:0;z-index:5;background:#fff;margin:0 -18px;padding:14px 18px 10px}
+@media(min-width:900px){.chips{margin:0 -28px;padding:14px 28px 10px}}
+@media(max-width:600px){.hero{display:grid;grid-template-columns:1fr;gap:14px;border:2.5px solid var(--line);border-radius:24px;padding:22px;background:#fffbea;box-shadow:5px 5px 0 var(--cc)}
+.hero h2{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,34px);line-height:1.3}
+.hero p{margin:0;font-size:16px;color:#3b3e4d}
+@media(min-width:860px){.hero{grid-template-columns:1fr 1.1fr;align-items:start}.hero .hl{grid-row:span 3}}
+.sec{margin-top:26px}
+.sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:"Jua",sans-serif;font-weight:400;font-size:21px}
+.sec h3 i{width:14px;height:14px;border-radius:50%;background:var(--cc);border:2px solid var(--line)}
+.sec h3 small{font-family:"Gothic A1",sans-serif;font-size:13px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mc{border:2px solid var(--line);border-radius:18px;background:#fff;padding:14px 16px;box-shadow:3px 3px 0 var(--cc)}
+.mc summary{list-style:none;cursor:pointer}
+.mc summary::-webkit-details-marker{display:none}
+.mc .t{display:block;font-family:"Jua",sans-serif;font-size:18px;line-height:1.4}
+.mc .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:14.5px;color:#4a4d5c}
+.mc[open] .s{-webkit-line-clamp:unset}
+.mc .o{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
+.mc .more{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mc .src a,@media(prefers-reduced-motion:no-preference){@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -136,12 +132,7 @@ footer{padding:20px 0 10px;font-size:12.5px;color:var(--mute);text-align:center}
   <div class="chips" id="chips" role="toolbar" aria-label="분야 고르기"></div>
 </div></header>
 <main class="wrap">
-  <div class="deckbar">
-    <div class="count" id="count" aria-live="polite"></div><div class="prog" aria-hidden="true"><i id="prog"></i></div>
-    <div class="nav"><button type="button" id="prev" aria-label="이전 카드">‹</button><button type="button" id="next" aria-label="다음 카드">›</button></div>
-  </div>
-  <div class="deck" id="deck" tabindex="0" aria-label="뉴스 카드, 옆으로 넘겨 보세요"></div>
-  <section class="list"><h3>제목만 한눈에</h3><ol id="list"></ol></section>
+  <div class="view" id="view"></div>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
 </div></div>
@@ -153,32 +144,27 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const cc=c=>`var(--c-${c},var(--c-국내));--cs:var(--s-${c},var(--s-국내));--ct:var(--t-${c},#fff)`;
 const WD='일월화수목금토';
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
-const deck=$('deck');
 let dates=[],latest='',D=null,E=null,ei=0,items=[],cats=[],cur='전체',shown=[],vy=0,vm=0;
 const cache={};
 $('foot').textContent='매일 오전 7시와 오후 5시 전후로 새 카드가 추가되고, 지난 날짜는 달력에서 다시 볼 수 있어요. 요약은 각 언론 보도를 바탕으로 했으니 자세한 내용은 원문 기사에서 확인하세요.';
 
+const why=it=>it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:'';
+const link=it=>`<div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>`;
+const mini=it=>`<details class="mc" style="--cc:${cc(it.cat)}"><summary><span class="t">${esc(it.title)}</span><span class="s">${esc(it.sum)}</span><span class="o">${esc(it.src)} · 눌러서 더 보기</span></summary>
+    <div class="more">${why(it)}${link(it)}</div></details>`;
 function draw(){
   $('chips').innerHTML=cats.map(c=>{const k=c==='전체'?items.length:items.filter(i=>i.cat===c).length;return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}<span class="k">${k}</span></button>`}).join('');
   shown=items.filter(it=>cur==='전체'||it.cat===cur);
-  deck.innerHTML=shown.length?shown.map(it=>`<article class="card${it.top?' lead1':''}" style="--cc:${cc(it.cat)}" data-i="${it.i}">
-    <div class="cat"><span>${esc(it.cat)}</span>${it.top?'<em>오늘의 톱</em>':''}${it.src?`<b class="out">${esc(it.src)}</b>`:''}</div>
-    <h2>${esc(it.title)}</h2>
-    <p>${esc(it.sum)}</p>
-    ${it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:''}
-    <div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>
-  </article>`).join(''):'<div class="empty">이 분야 뉴스가 없습니다.</div>';
-  deck.scrollLeft=0;sync();
+  const v=$('view');
+  if(!shown.length){v.className='view';v.innerHTML='<div class="empty">이 분야 뉴스가 없습니다.</div>';return}
+  {
+    v.className='view v-c';
+    const top=shown.find(i=>i.top)||shown[0],rest=shown.filter(i=>i!==top);
+    const sc=[...new Set(rest.map(i=>i.cat))];
+    v.innerHTML=`<article class="hero" style="--cc:${cc(top.cat)}"><div class="hl"><div class="cat"><span>${esc(top.cat)}</span>${top.top?'<em>오늘의 톱</em>':''}<b class="out">${esc(top.src)}</b></div><h2 style="margin-top:10px">${esc(top.title)}</h2></div><p>${esc(top.sum)}</p>${why(top)}${link(top)}</article>`+
+      sc.map(c=>{const xs=rest.filter(i=>i.cat===c);return `<section class="sec" style="--cc:${cc(c)}"><h3><i></i>${esc(c)}<small>${xs.length}개</small></h3><div class="mini">${xs.map(mini).join('')}</div></section>`}).join('');
+  }
 }
-function idx(){const cs=[...deck.children];let b=0,bd=1e9;cs.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-deck.offsetLeft-20-deck.scrollLeft);if(dd<bd){bd=dd;b=i}});return b}
-function sync(){
-  const n=shown.length,i=n?idx():0,end=deck.scrollLeft+deck.clientWidth>=deck.scrollWidth-4;
-  $('count').innerHTML=n?`${end?n:i+1}<span> / ${n}장</span>`:'';
-  $('prog').style.width=n?((end?n:i+1)/n*100)+'%':'0';
-  $('prev').disabled=!n||deck.scrollLeft<4;$('next').disabled=!n||end;
-}
-function go(dir){const cs=[...deck.children];const t=cs[Math.max(0,Math.min(cs.length-1,idx()+dir))];if(t)deck.scrollTo({left:t.offsetLeft-deck.offsetLeft-20})}
-
 const EDN={am:'오전',pm:'오후'};
 function eds(d){return d.editions&&d.editions.length?d.editions:[{ed:'am',updated:d.updated,lead:d.lead,items:d.items}]}
 function show(data,ed){
@@ -194,7 +180,6 @@ function show(data,ed){
   if(!last){old.innerHTML=`${t.m}월 ${t.d}일${es.length>1?' '+esc(EDN[E.ed]||E.ed):''} 카드를 보고 있어요. <button type="button" id="tolatest">최신 카드로 돌아가기</button>`;old.classList.add('on')}else{old.textContent='';old.classList.remove('on')}
   items=E.items.map((it,i)=>({...it,i}));
   cats=['전체',...new Set(items.map(i=>i.cat))];cur='전체';
-  $('list').innerHTML=items.map(it=>`<li><button type="button" data-i="${it.i}" style="--cc:${cc(it.cat)}"><i></i><span>${esc(it.title)}</span></button></li>`).join('');
   document.title=last?'오늘의 뉴스 카드':`${t.m}월 ${t.d}일 뉴스 카드`;
   draw();
   vy=t.y;vm=t.m;cal();
@@ -232,13 +217,7 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)p
 $('old').addEventListener('click',e=>{if(e.target.id==='tolatest')pick(latest)});
 window.addEventListener('hashchange',()=>{const h=parseH(location.hash.slice(1));if(h&&(!D||D.date!==h.d||(h.e&&E&&E.ed!==h.e)))load(h.d,h.e)});
 $('eds').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D)pick(D.date,b.dataset.e)});
-$('prev').addEventListener('click',()=>go(-1));
-$('next').addEventListener('click',()=>go(1));
-deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-let raf=0;deck.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(sync)});
-const ro=new ResizeObserver(sync);ro.observe(deck);
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cur!=='전체'){cur='전체';draw()}const c=deck.querySelector(`[data-i="${b.dataset.i}"]`);if(c){deck.scrollTo({left:c.offsetLeft-deck.offsetLeft-20});deck.scrollIntoView({block:'nearest'});deck.focus({preventScroll:true})}});
 
 (async()=>{
   try{const r=await fetch('data/index.json',{cache:'no-cache'});const j=await r.json();dates=[...new Set(j.dates)].sort()}catch(e){$('lead').textContent='뉴스 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';return}
