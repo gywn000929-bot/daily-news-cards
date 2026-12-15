@@ -81,6 +81,11 @@ h1{margin:0;justify-self:start;font-weight:700;font-size:13px;background:var(--r
 .card h2{margin:2px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:23px;line-height:1.38}
 .card.lead1 h2{font-size:clamp(24px,3vw,28px)}
 .card p{margin:0;font-size:15.5px;color:#3b3e4d}
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pts li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.5;font-weight:700;color:#2b2e3b}
+.pts li::before{content:"";position:absolute;left:4px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--cc);border:1.5px solid var(--line)}
+.next{font-size:14px;line-height:1.55;color:#3b3e4d;border-top:1.5px dashed var(--hair);padding-top:9px}
+.next b{font-family:"Jua",sans-serif;font-weight:400;margin-right:4px}
 .why{background:var(--cs);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6}
 .why b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:14px;margin-bottom:2px}
 .src{margin-top:auto;padding-top:4px}
@@ -139,10 +144,12 @@ const cache={};
 $('foot').textContent='매일 오전 7시와 오후 5시 전후로 새 카드가 추가되고, 지난 날짜는 달력에서 다시 볼 수 있어요. 요약은 각 언론 보도를 바탕으로 했으니 자세한 내용은 원문 기사에서 확인하세요.';
 
 const why=it=>it.why?`<div class="why"><b>왜 중요한가</b>${esc(it.why)}</div>`:'';
+const pts=it=>Array.isArray(it.pts)&&it.pts.length?`<ul class="pts">${it.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const next=it=>it.next?`<div class="next"><b>앞으로</b>${esc(it.next)}</div>`:'';
 const link=it=>`<div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)} 원문 읽기</a></div>`;
 const card=it=>`<article class="card${it.top?' lead1':''}" style="--cc:${cc(it.cat)}">
     <div class="cat"><span>${esc(it.cat)}</span>${it.top?'<em>오늘의 톱</em>':''}${it.src?`<b class="out">${esc(it.src)}</b>`:''}</div>
-    <h2>${esc(it.title)}</h2><p>${esc(it.sum)}</p>${why(it)}${link(it)}</article>`;
+    <h2>${esc(it.title)}</h2><p>${esc(it.sum)}</p>${pts(it)}${why(it)}${next(it)}${link(it)}</article>`;
 function draw(){
   $('chips').innerHTML=cats.map(c=>{const k=c==='전체'?items.length:items.filter(i=>i.cat===c).length;return `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}<span class="k">${k}</span></button>`}).join('');
   shown=items.filter(it=>cur==='전체'||it.cat===cur);
